@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio JavaScript y AJAX</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:40px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#333;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:#444;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-right:10px;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.resultado{
+    margin-top:10px;
+    padding:10px;
+    background:#eef2ff;
+    border-radius:8px;
+    min-height:40px;
+}
+
+textarea{
+    resize:vertical;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Laboratorio JavaScript y AJAX</h1>
+
+<!-- EJERCICIO 1 -->
+<div class="card">
+
+<h2>1. Palíndromo</h2>
+
+<input
+type="text"
+id="palindromoTexto"
+placeholder="Escribe una palabra o frase">
+
+<button onclick="verificarPalindromo()">
+Verificar
+</button>
+
+<div
+id="resultadoPalindromo"
+class="resultado">
+</div>
+
+</div>
+
+<!-- EJERCICIO 2 -->
+<div class="card">
+
+<h2>2. Número Mayor</h2>
+
+<input
+type="number"
+id="num1"
+placeholder="Primer número">
+
+<input
+type="number"
+id="num2"
+placeholder="Segundo número">
+
+<button onclick="compararNumeros()">
+Comparar
+</button>
+
+<div
+id="resultadoMayor"
+class="resultado">
+</div>
+
+</div>
+
+<!-- EJERCICIOS 3 Y 4 -->
+<div class="card">
+
+<h2>3 y 4. Vocales</h2>
+
+<input
+type="text"
+id="frase"
+placeholder="Escribe una frase">
+
+<button onclick="mostrarVocales()">
+Mostrar Vocales
+</button>
+
+<button onclick="contarVocales()">
+Contar Vocales
+</button>
+
+<div
+id="resultadoVocales"
+class="resultado">
+</div>
+
+</div>
+
+<!-- AJAX -->
+<div class="card">
+
+<h2>5. AJAX</h2>
+
+<input
+type="text"
+id="url">
+
+<button onclick="cargarContenido()">
+Mostrar Contenido
+</button>
+
+<h3>Estado de la petición</h3>
+
+<div
+id="estados"
+class="resultado">
+</div>
+
+<h3>Cabeceras HTTP</h3>
+
+<textarea
+id="cabeceras"
+rows="8">
+</textarea>
+
+<h3>Código de estado</h3>
+
+<div
+id="codigo"
+class="resultado">
+</div>
+
+<h3>Contenido</h3>
+
+<textarea
+id="contenidos"
+rows="12">
+</textarea>
+
+</div>
+
+</div>
+
+<script>
+
+/* AJAX 1 */
+
+window.onload = function(){
+
+    document.getElementById("url").value =
+    window.location.href;
+
+};
+
+/* JS 1 */
+
+function verificarPalindromo(){
+
+    let texto =
+    document.getElementById("palindromoTexto")
+    .value
+    .toLowerCase()
+    .replace(/\s/g,'');
+
+    let invertido =
+    texto
+    .split('')
+    .reverse()
+    .join('');
+
+    if(texto === invertido){
+
+        document.getElementById(
+        "resultadoPalindromo").innerHTML =
+        "Es un palíndromo";
+
+    }else{
+
+        document.getElementById(
+        "resultadoPalindromo").innerHTML =
+        "No es un palíndromo";
+    }
+}
+
+/* JS 2 */
+
+function compararNumeros(){
+
+    let n1 =
+    parseFloat(
+    document.getElementById("num1").value);
+
+    let n2 =
+    parseFloat(
+    document.getElementById("num2").value);
+
+    let resultado = "";
+
+    if(n1 > n2){
+
+        resultado =
+        "El mayor es " + n1;
+
+    }else if(n2 > n1){
+
+        resultado =
+        "El mayor es " + n2;
+
+    }else{
+
+        resultado =
+        "Los números son iguales";
+    }
+
+    document.getElementById(
+    "resultadoMayor").innerHTML =
+    resultado;
+}
+
+/* JS 3 */
+
+function mostrarVocales(){
+
+    let frase =
+    document.getElementById("frase")
+    .value
+    .toLowerCase();
+
+    let resultado = "";
+
+    if(frase.includes("a")) resultado += "a ";
+    if(frase.includes("e")) resultado += "e ";
+    if(frase.includes("i")) resultado += "i ";
+    if(frase.includes("o")) resultado += "o ";
+    if(frase.includes("u")) resultado += "u ";
+
+    document.getElementById(
+    "resultadoVocales").innerHTML =
+    resultado;
+}
+
+/* JS 4 */
+
+function contarVocales(){
+
+    let frase =
+    document.getElementById("frase")
+    .value
+    .toLowerCase();
+
+    let contador = {
+
+        a:0,
+        e:0,
+        i:0,
+        o:0,
+        u:0
+
+    };
+
+    for(let letra of frase){
+
+        if(contador.hasOwnProperty(letra)){
+
+            contador[letra]++;
+        }
+    }
+
+    document.getElementById(
+    "resultadoVocales").innerHTML =
+
+    "a: " + contador.a + "<br>" +
+    "e: " + contador.e + "<br>" +
+    "i: " + contador.i + "<br>" +
+    "o: " + contador.o + "<br>" +
+    "u: " + contador.u;
+}
+
+/* AJAX 2,3,4,5 */
+
+function cargarContenido(){
+
+    let url =
+    document.getElementById("url").value;
+
+    let peticion =
+    new XMLHttpRequest();
+
+    peticion.onreadystatechange =
+    function(){
+
+        let estados = [
+
+            "No iniciada",
+            "Conexión establecida",
+            "Recibiendo petición",
+            "Procesando respuesta",
+            "Completada"
+
+        ];
+
+        document.getElementById(
+        "estados").innerHTML =
+        estados[peticion.readyState];
+
+        if(peticion.readyState === 4){
+
+            document.getElementById(
+            "cabeceras").value =
+            peticion.getAllResponseHeaders();
+
+            document.getElementById(
+            "codigo").innerHTML =
+
+            peticion.status +
+            " - " +
+            peticion.statusText;
+
+            if(peticion.status === 200){
+
+                document.getElementById(
+                "contenidos").value =
+                peticion.responseText;
+
+            }else{
+
+                document.getElementById(
+                "contenidos").value =
+                "Error al obtener el contenido";
+            }
+        }
+    };
+
+    peticion.open(
+        "GET",
+        url,
+        true
+    );
+
+    peticion.send();
+}
+
+</script>
+
+</body>
+</html>
